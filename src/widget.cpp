@@ -26,7 +26,7 @@ QString rgba(const QColor &c, double alpha)
 	return QStringLiteral("rgba(%1,%2,%3,%4)").arg(c.red()).arg(c.green()).arg(c.blue()).arg(alpha, 0, 'f', 2);
 }
 
-// Branded call-to-action card (Discord, Ko-fi). White text on the brand
+// Branded call-to-action card (PayPal, YouTube). White text on the brand
 // gradient, so it looks the same in every OBS theme.
 QFrame *make_brand_card(QWidget *parent, const QString &objectName, const QString &emoji, const QString &title,
 			const QString &body, const QString &buttonText, const QUrl &url, const QString &gradient,
@@ -185,28 +185,30 @@ QWidget *make_page(QWidget *parent, QVBoxLayout *&layout)
 
 } // namespace
 
-QWidget *widget_create_kofi_card(QWidget *parent)
+QWidget *widget_create_paypal_card(QWidget *parent)
 {
-	return make_brand_card(parent, QStringLiteral("kofiCard"), QString::fromUtf8("☕"),
+	return make_brand_card(parent, QStringLiteral("paypalCard"), QString::fromUtf8("💙"),
 			       QObject::tr("Enjoying VinciFlow?"),
 			       QObject::tr("Support development and keep the updates coming."),
-			       QObject::tr("Buy me a Ko-fi"), QUrl(QStringLiteral("https://ko-fi.com/mmltech")),
-			       QStringLiteral("qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #1E2124, "
-					      "stop:0.45 #176A8C, stop:1 #29ABE0)"),
-			       QStringLiteral("rgba(41,171,224,0.85)"), QStringLiteral("#29ABE0"),
-			       QStringLiteral("#1E97C6"), QStringLiteral("#1984AC"));
+			       QObject::tr("Donate with PayPal"),
+			       QUrl(QStringLiteral("https://www.paypal.com/donate/?hosted_button_id=ZKTLLYY9ADWYQ")),
+			       QStringLiteral("qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #001C64, "
+					      "stop:0.45 #003087, stop:1 #0070E0)"),
+			       QStringLiteral("rgba(0,112,224,0.85)"), QStringLiteral("#0070E0"),
+			       QStringLiteral("#005EA6"), QStringLiteral("#004C8C"));
 }
 
-QWidget *widget_create_discord_card(QWidget *parent)
+QWidget *widget_create_youtube_card(QWidget *parent)
 {
-	return make_brand_card(parent, QStringLiteral("discordCard"), QString::fromUtf8("💬"),
-			       QObject::tr("Join the Discord server"),
-			       QObject::tr("Get help, share ideas and chat with other users."),
-			       QObject::tr("Join Discord"), QUrl(QStringLiteral("https://discord.gg/2yD6B2PTuQ")),
-			       QStringLiteral("qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #23272A, "
-					      "stop:0.40 #3035A5, stop:1 #5865F2)"),
-			       QStringLiteral("rgba(88,101,242,0.85)"), QStringLiteral("#5865F2"),
-			       QStringLiteral("#4752C4"), QStringLiteral("#3C45A5"));
+	return make_brand_card(parent, QStringLiteral("youtubeCard"), QString::fromUtf8("▶"),
+			       QObject::tr("Watch on YouTube"),
+			       QObject::tr("Tutorials, release walkthroughs and streaming tips."),
+			       QObject::tr("Subscribe"),
+			       QUrl(QStringLiteral("https://www.youtube.com/@mmltechYT?sub_confirmation=1")),
+			       QStringLiteral("qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #282828, "
+					      "stop:0.45 #8C0000, stop:1 #FF0033)"),
+			       QStringLiteral("rgba(255,0,51,0.85)"), QStringLiteral("#FF0033"),
+			       QStringLiteral("#D9002B"), QStringLiteral("#B30024"));
 }
 
 void show_troubleshooting_dialog(QWidget *parent)
@@ -265,7 +267,7 @@ void show_troubleshooting_dialog(QWidget *parent)
 		docsBtn->setCursor(Qt::PointingHandCursor);
 		docsBtn->setMinimumHeight(30);
 		QObject::connect(docsBtn, &QPushButton::clicked, dlg, []() {
-			QDesktopServices::openUrl(QUrl(QStringLiteral("https://vinciflow.streamrsc.com/")));
+			QDesktopServices::openUrl(QUrl(QStringLiteral("https://vinciflow.streamwid.com/")));
 		});
 
 		hl->addWidget(logo, 0, Qt::AlignVCenter);
@@ -346,8 +348,8 @@ void show_troubleshooting_dialog(QWidget *parent)
 		QVBoxLayout *cl = nullptr;
 		auto *page = make_page(tabs, cl);
 
-		cl->addWidget(widget_create_discord_card(page));
-		cl->addWidget(widget_create_kofi_card(page));
+		cl->addWidget(widget_create_youtube_card(page));
+		cl->addWidget(widget_create_paypal_card(page));
 
 		cl->addWidget(make_section_title(page, QObject::tr("Follow along")));
 
@@ -358,27 +360,16 @@ void show_troubleshooting_dialog(QWidget *parent)
 		grid->setColumnStretch(0, 1);
 		grid->setColumnStretch(1, 1);
 
-		grid->addWidget(make_social_tile(page, QString::fromUtf8("𝕏"), QObject::tr("X (Twitter)"),
+		grid->addWidget(make_social_tile(page, QString::fromUtf8("▶"), QObject::tr("YouTube"),
+						 QObject::tr("Tutorials, release walkthroughs, and tips."),
+						 QObject::tr("Open YouTube"),
+						 QUrl(QStringLiteral("https://www.youtube.com/@mmltechYT"))),
+				0, 0);
+		grid->addWidget(make_social_tile(page, QString::fromUtf8("𝕏"), QObject::tr("X"),
 						 QObject::tr("Release notes, feature previews, and tips."),
 						 QObject::tr("Open X"),
-						 QUrl(QStringLiteral("https://x.com/streamcd_net"))),
-				0, 0);
-		grid->addWidget(make_social_tile(
-					page, QString::fromUtf8("👥"), QObject::tr("Facebook Group"),
-					QObject::tr("Promotions, community posts, and livestreaming discussions."),
-					QObject::tr("Open Facebook"),
-					QUrl(QStringLiteral("https://www.facebook.com/groups/freestreamerspromotion"))),
+						 QUrl(QStringLiteral("https://x.com/mmltechYT"))),
 				0, 1);
-		grid->addWidget(make_social_tile(page, QString::fromUtf8("🐘"), QObject::tr("Mastodon"),
-						 QObject::tr("Federated updates and community posts."),
-						 QObject::tr("Open Mastodon"),
-						 QUrl(QStringLiteral("https://mastodon.social/@streamrsc"))),
-				1, 0);
-		grid->addWidget(make_social_tile(page, QString::fromUtf8("📸"), QObject::tr("Instagram"),
-						 QObject::tr("Design previews, templates, and behind-the-scenes."),
-						 QObject::tr("Open Instagram"),
-						 QUrl(QStringLiteral("https://www.instagram.com/streamrsc/"))),
-				1, 1);
 		cl->addLayout(grid);
 		cl->addStretch(1);
 
@@ -393,12 +384,12 @@ void show_troubleshooting_dialog(QWidget *parent)
 		cl->addWidget(make_link_card(page, QString::fromUtf8("📘"), QObject::tr("Documentation"),
 					     QObject::tr("Setup guide, template placeholders and the websocket API."),
 					     QObject::tr("Open docs"),
-					     QUrl(QStringLiteral("https://vinciflow.streamrsc.com/"))));
-		cl->addWidget(
-			make_link_card(page, QString::fromUtf8("🌐"), QObject::tr("Website"),
-				       QObject::tr("Downloads, updates, documentation, and templates."),
-				       QObject::tr("Open streamrsc.com"),
-				       QUrl(QStringLiteral("https://streamrsc.com/streaming-resource/vinci-flow"))));
+					     QUrl(QStringLiteral("https://vinciflow.streamwid.com/"))));
+		cl->addWidget(make_link_card(
+			page, QString::fromUtf8("🌐"), QObject::tr("Website"),
+			QObject::tr("Downloads, updates, documentation, and templates."),
+			QObject::tr("Open streamwid.com"),
+			QUrl(QStringLiteral("https://streamwid.com/vinciflow-lower-thirds-graphics-plugin-for-obs"))));
 		cl->addWidget(make_link_card(page, QString::fromUtf8("🐞"), QObject::tr("Report a problem"),
 					     QObject::tr("Found a bug or need a feature? Open an issue on GitHub."),
 					     QObject::tr("Open GitHub"),

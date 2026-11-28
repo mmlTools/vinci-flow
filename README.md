@@ -18,7 +18,7 @@ data API into a single, coherent system for managing on-screen identity,
 motion, and live information.
 
 📘 **Full Documentation:**\
-https://vinciflow.streamrsc.com/
+https://vinciflow.streamwid.com/
 
 ------------------------------------------------------------------------
 
@@ -154,7 +154,7 @@ For OBS installed through Flatpak, use the dedicated extension bundle. See the
 
 ## Ecosystem
 
-VinciFlow is part of the **streamrsc.com** production toolchain for
+VinciFlow is part of the **streamwid.com** production toolchain for
 OBS Studio, providing:
 
 -   Lower thirds
@@ -169,13 +169,11 @@ OBS Studio, providing:
 
 ## Community & Support
 
--   Documentation: https://vinciflow.streamrsc.com/
--   Discord: https://discord.gg/2yD6B2PTuQ\
--   Facebook Group:
-    https://www.facebook.com/groups/freestreamerspromotion\
--   Mastodon: https://mastodon.social/@streamrsc\
--   X (Twitter): https://x.com/streamcd_net\
--   Ko-fi: https://ko-fi.com/mmltech
+-   Documentation: https://vinciflow.streamwid.com/
+-   Product page: https://streamwid.com/vinciflow-lower-thirds-graphics-plugin-for-obs
+-   YouTube: https://www.youtube.com/@mmltechYT
+-   X: https://x.com/mmltechYT
+-   Donate with PayPal: https://www.paypal.com/donate/?hosted_button_id=ZKTLLYY9ADWYQ
 
 ------------------------------------------------------------------------
 
@@ -183,7 +181,7 @@ OBS Studio, providing:
 
 GNU GPL v2.\
 Commercial themes and premium extensions are distributed via
-streamrsc.com.
+streamwid.com.
 
 ------------------------------------------------------------------------
 
