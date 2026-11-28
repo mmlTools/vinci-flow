@@ -38,7 +38,9 @@
 
   // Fixed slots in the page shell: filled once per visit.
   document.querySelectorAll('[data-sw-ad]').forEach(holder => {
-    if (holder.dataset.swAd === 'side' && getComputedStyle(holder.closest('.sw-toc') || holder).display === 'none') return;
+    // Slots hidden at this screen size (rail ad on narrow screens, bottom ad
+    // on wide ones) are never requested.
+    if (holder.getClientRects().length === 0) return;
     const ins = adUnit(holder.dataset.swAd === 'side' ? SLOT_RECTANGLE : SLOT_LEADERBOARD, holder.dataset.swAd === 'side' ? 'rectangle' : 'auto');
     holder.append(ins);
     request(ins);
@@ -68,7 +70,7 @@
   // "On this page" for sites whose own script does not build it.
   function buildToc() {
     if (!toc || body.dataset.swToc !== 'shared' || !content) return;
-    const headings = [...content.querySelectorAll('h2, h3')];
+    const headings = [...content.querySelectorAll(':scope > h2, :scope > h3')];
     toc.replaceChildren(...headings.map((heading, index) => {
       heading.id ||= heading.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `section-${index}`;
       const link = document.createElement('a');
